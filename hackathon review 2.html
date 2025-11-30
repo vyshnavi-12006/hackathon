@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Webinar Platform</title>
+  <style>
+    body { font-family: Arial; background:#f2f2f2; margin:0; }
+    .page { display:none; padding:20px; }
+    .active { display:block; }
+
+    .card {
+      width:300px; background:white; padding:20px;
+      margin:auto; margin-top:50px; border-radius:10px;
+      box-shadow:0 0 10px #aaa;
+    }
+
+    input, select {
+      width:100%; padding:10px; margin-top:10px;
+      border-radius:5px; border:1px solid #aaa;
+    }
+
+    button {
+      width:100%; padding:10px; background:#007bff;
+      color:white; border:none; border-radius:5px;
+      margin-top:15px;
+    }
+
+    .navbar {
+      background:#007bff; color:white; padding:15px;
+      font-size:20px; text-align:center;
+    }
+
+    .webinar-box {
+      background:white; padding:15px; margin:10px 0;
+      border-radius:5px; box-shadow:0 0 5px #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ---------------- LOGIN PAGE ---------------- -->
+<div id="loginPage" class="page active">
+  <div class="card">
+    <h2>Login</h2>
+
+    <input id="email" type="text" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <select id="role">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- ---------------- USER DASHBOARD ---------------- -->
+<div id="userDashboard" class="page">
+  <div class="navbar">User Dashboard</div>
+  <h2>Upcoming Webinars</h2>
+
+  <div class="webinar-box">
+    <h3>JavaScript Basics</h3>
+    <p>Date: 20/12/2025</p>
+    <button onclick="alert('Registered Successfully!')">Register</button>
+    <button onclick="alert('Live Link: https://youtube.com')">Join Live</button>
+  </div>
+
+  <div class="webinar-box">
+    <h3>React Workshop</h3>
+    <p>Date: 25/12/2025</p>
+    <button onclick="alert('Registered Successfully!')">Register</button>
+    <button onclick="alert('Live Link: https://zoom.com')">Join Live</button>
+  </div>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- ---------------- ADMIN DASHBOARD ---------------- -->
+<div id="adminDashboard" class="page">
+  <div class="navbar">Admin Dashboard</div>
+
+  <h2>Schedule New Webinar</h2>
+
+  <input id="title" type="text" placeholder="Webinar Title">
+  <input id="date" type="date">
+  <input id="link" type="text" placeholder="Live Stream Link">
+
+  <button onclick="addWebinar()">Add Webinar</button>
+
+  <h2>Scheduled Webinars</h2>
+  <div id="adminWebinarList"></div>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+  }
+
+  function login() {
+    let role = document.getElementById("role").value;
+
+    if (role === "admin") {
+      showPage("adminDashboard");
+    } else {
+      showPage("userDashboard");
+    }
+  }
+
+  function logout() {
+    showPage("loginPage");
+  }
+
+  function addWebinar() {
+    let title = document.getElementById("title").value;
+    let date = document.getElementById("date").value;
+    let link = document.getElementById("link").value;
+
+    if (!title || !date || !link) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    let box = `
+      <div class="webinar-box">
+        <h3>${title}</h3>
+        <p>Date: ${date}</p>
+        <button onclick="alert('Webinar Deleted!'); this.parentElement.remove();">Delete</button>
+      </div>
+    `;
+
+    document.getElementById("adminWebinarList").innerHTML += box;
+
+    document.getElementById("title").value = "";
+    document.getElementById("date").value = "";
+    document.getElementById("link").value = "";
+  }
+</script>
+
+</body>
+</html>
